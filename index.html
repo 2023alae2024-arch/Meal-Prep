@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meal-Prep Casablanca — Repas Frais Sur-Mesure</title>
+  <style>
+    :root {
+      --primary: #0F5132;
+      --primary-hover: #0B3D26;
+      --accent: #10B981;
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 80px;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+    /* Header */
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      padding: 12px 0;
+    }
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo-box {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-title { font-weight: 800; font-size: 1.05rem; color: var(--primary); }
+    .brand-sub { font-size: 0.75rem; color: var(--muted); }
+    .nav-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: 0.15s;
+    }
+    .btn:hover { background: #F1F5F9; }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-wa {
+      background: #ECFDF5;
+      color: #047857;
+      border-color: #A7F3D0;
+    }
+    .badge {
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 28px 0 20px;
+    }
+    .pill {
+      display: inline-block;
+      background: #ECFDF5;
+      color: var(--primary);
+      border: 1px solid #A7F3D0;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+    .hero p { color: var(--muted); font-size: 0.95rem; max-width: 650px; }
+
+    /* Grid Layout */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      margin-top: 16px;
+    }
+    @media (min-width: 900px) {
+      .main-grid { grid-template-columns: 1.65fr 1fr; align-items: start; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Day Tabs */
+    .day-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .day-tab {
+      border: 1px solid var(--border);
+      background: #F8FAFC;
+      border-radius: 10px;
+      padding: 8px 4px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .day-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .day-tab .dot {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 500;
+      margin-top: 2px;
+      opacity: 0.85;
+    }
+
+    /* Filters */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: #ECFDF5;
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Meal Cards */
+    .meals-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 600px) {
+      .meals-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .meal-card {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      transition: 0.15s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .meal-card.selected {
+      border-color: var(--primary);
+      background: #F0FDF4;
+    }
+    .meal-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .meal-emoji { font-size: 1.6rem; }
+    .tier-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #F1F5F9;
+      color: var(--muted);
+    }
+    .tier-tag.fit { background: #FEF3C7; color: #92400E; }
+    .meal-name { font-weight: 700; font-size: 0.95rem; margin-top: 4px; }
+    .meal-desc { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .macros {
+      display: flex;
+      gap: 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: #fff;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    /* Form & Summary */
+    .summary-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      padding: 8px 10px;
+      background: #F8FAFC;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .form-group { margin-bottom: 10px; }
+    .form-group label { display: block; font-size: 0.78rem; font-weight: 700; margin-bottom: 4px; }
+    .form-control {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.88rem;
+      background: #fff;
+    }
+    .total-box {
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      padding: 12px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 12px 0;
+    }
+    .total-price { font-size: 1.25rem; font-weight: 800; color: var(--primary); }
+
+    /* Admin View */
+    .hidden { display: none !important; }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .stat-val { font-size: 1.4rem; font-weight: 800; color: var(--primary); }
+    .stat-lbl { font-size: 0.78rem; color: var(--muted); }
+    .order-ticket {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal {
+      background: #fff;
+      border-radius: 18px;
+      max-width: 440px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+    .modal h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: 8px; }
+    .modal p { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; }
+    .step-item {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+      background: #F8FAFC;
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+    }
+    .step-num {
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; flex-shrink: 0;
+    }
+
+    /* Floating WhatsApp */
+    .wa-float {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: #25D366;
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.35);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container header-inner">
+    <div class="brand">
+      <div class="logo-box">
+        <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+          <rect x="4" y="14" width="24" height="13" rx="3" stroke="#0F5132" stroke-width="2.4" fill="#fff"/>
+          <line x1="12" y1="14" x2="12" y2="27" stroke="#0F5132" stroke-width="2"/>
+          <line x1="20" y1="14" x2="20" y2="27" stroke="#0F5132" stroke-width="2"/>
+          <path d="M16 14V7M16 9C13 6 9 7 9 10C12 11 15 10 16 9ZM16 8C19 5 23 6 23 9C20 10 17 9 16 8Z" stroke="#10B981" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">Meal-Prep Casablanca</div>
+        <div class="brand-sub" data-i18n="subtitle">Repas Frais Sur-Mesure • Avant 12h30</div>
+      </div>
+    </div>
+
+    <div class="nav-actions">
+      <button class="btn btn-primary" id="btn-client-tab" onclick="showView('client')">🥗 <span data-i18n="nav_client">Espace Client</span></button>
+      <button class="btn" id="btn-admin-tab" onclick="openAdminGate()">👨‍🍳 <span data-i18n="nav_admin">Admin & Cuisine</span> <span class="badge" id="orders-badge">2</span></button>
+      <a class="btn btn-wa" href="https://api.whatsapp.com/send?phone=212607066231" target="_blank">💬 06 07 06 62 31</a>
+      <button class="btn" onclick="openModal('guide-modal')">📖 <span data-i18n="nav_guide">Guide</span></button>
+      <button class="btn" onclick="openModal('settings-modal')">⚙️ <span id="lang-label">FR</span></button>
+    </div>
+  </div>
+</header>
+
+<!-- CLIENT VIEW -->
+<main class="container" id="view-client">
+  <section class="hero">
+    <span class="pill" data-i18n="hero_badge">🌿 100% Frais • Cuisiné le matin même à Casablanca</span>
+    <h1 data-i18n="hero_title">Choisissez vos repas de la semaine, livrés au bureau avant 12h30</h1>
+    <p data-i18n="hero_desc">Composez librement votre menu du Lundi au Vendredi selon vos objectifs et vos envies.</p>
+  </section>
+
+  <div class="main-grid">
+    <!-- Left: Day & Meal Selector -->
+    <div class="card">
+      <div class="section-title">
+        <span data-i18n="step1_title">1. Sélectionnez un jour puis votre plat</span>
+        <span style="font-size:0.8rem; color:var(--primary);" id="active-day-label">Lundi</span>
+      </div>
+
+      <div class="day-tabs" id="day-tabs"></div>
+
+      <div class="filters">
+        <button class="filter-btn active" onclick="setFilter('all', this)" data-i18n="filter_all">Tous les plats (8)</button>
+        <button class="filter-btn" onclick="setFilter('essentiel', this)">💼 Bureau Essentiel (67,50 DH)</button>
+        <button class="filter-btn" onclick="setFilter('fit', this)">💪 Active / Fit (90 DH)</button>
+      </div>
+
+      <div class="meals-grid" id="meals-grid"></div>
+    </div>
+
+    <!-- Right: Weekly Recap & WhatsApp Checkout -->
+    <div class="card">
+      <div class="section-title">
+        <span data-i18n="recap_title">2. Votre Semaine Sur-Mesure</span>
+      </div>
+
+      <div class="summary-list" id="summary-list"></div>
+
+      <div class="form-group">
+        <label data-i18n="lbl_name">Nom & Prénom *</label>
+        <input type="text" id="cust-name" class="form-control" placeholder="Ex: Youssef Benali" />
+      </div>
+
+      <div class="form-group">
+        <label data-i18n="lbl_phone">Téléphone WhatsApp *</label>
+        <input type="tel" id="cust-phone" class="form-control" placeholder="Ex: 06 12 34 56 78" />
+      </div>
+
+      <div class="form-group">
+        <label data-i18n="lbl_zone">Quartier de livraison (Casablanca)</label>
+        <select id="cust-zone" class="form-control">
+          <option value="Sidi Maarouf / Casanearshore">Sidi Maarouf / Casanearshore</option>
+          <option value="CFC / Anfa">CFC / Anfa</option>
+          <option value="Maârif / Gauthier">Maârif / Gauthier</option>
+          <option value="Centre-Ville / Marina">Centre-Ville / Marina</option>
+          <option value="Ain Sebaâ / Zenata">Ain Sebaâ / Zenata</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label data-i18n="lbl_allergy">Allergies ou préférences</label>
+        <select id="cust-allergy" class="form-control">
+          <option value="Standard">Standard (Aucune restriction)</option>
+          <option value="Sans Gluten">Sans Gluten</option>
+          <option value="Sans Lactose">Sans Lactose</option>
+          <option value="Sans Oignons / Ail">Sans Oignons / Ail</option>
+          <option value="Extra Protéines (+15 DH/j)">Extra Protéines (+15 DH/jour)</option>
+        </select>
+      </div>
+
+      <div class="total-box">
+        <div>
+          <div style="font-size:0.78rem; color:var(--muted);" data-i18n="total_lbl">Total Semaine (5 jours)</div>
+          <div style="font-size:0.72rem; color:#047857;">Livraison incluse avant 12h30</div>
+        </div>
+        <div class="total-price" id="total-price">0 DH</div>
+      </div>
+
+      <button class="btn btn-primary" style="width:100%; justify-content:center; padding:12px; font-size:0.95rem;" onclick="submitOrder()">
+        🚀 <span data-i18n="btn_order">Envoyer au Chef & Ouvrir WhatsApp</span>
+      </button>
+    </div>
+  </div>
+</main>
+
+<!-- ADMIN & CHEF VIEW -->
+<section class="container hidden" id="view-admin" style="padding-top:24px;">
+  <div class="section-title">
+    <h2>👨‍🍳 Espace Admin & Chef de Cuisine</h2>
+    <button class="btn" onclick="showView('client')">← Retour Client</button>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-lbl">Commandes Actives</div>
+      <div class="stat-val" id="stat-orders">2</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-lbl">Boîtes à Préparer (Semaine)</div>
+      <div class="stat-val" id="stat-boxes">10</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-lbl">Chiffre d'Affaires Semaine</div>
+      <div class="stat-val" id="stat-rev">787.50 DH</div>
+    </div>
+  </div>
+
+  <div class="main-grid">
+    <div class="card">
+      <div class="section-title">
+        <span>📋 Bon de Préparation Chef de Cuisine</span>
+        <button class="btn" onclick="window.print()">🖨️ Imprimer</button>
+      </div>
+      <div id="kitchen-sheet"></div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">
+        <span>🛵 Commandes Clients & Livraison</span>
+      </div>
+      <div id="admin-orders-list"></div>
+    </div>
+  </div>
+</section>
+
+<!-- GUIDE MODAL -->
+<div class="modal-backdrop hidden" id="guide-modal">
+  <div class="modal">
+    <h3>👋 Bienvenue chez Meal-Prep Casablanca</h3>
+    <p>Comment commander vos repas sains en 3 étapes simples :</p>
+    <div class="step-item"><div class="step-num">1</div><div><strong>Choisissez vos jours :</strong> Cliquez sur Lundi à Vendredi et sélectionnez librement le plat que vous voulez pour chaque jour.</div></div>
+    <div class="step-item"><div class="step-num">2</div><div><strong>Précisez vos infos :</strong> Indiquez votre quartier à Casablanca (Sidi Maarouf, CFC, Maârif...) et vos éventuelles allergies.</div></div>
+    <div class="step-item"><div class="step-num">3</div><div><strong>Validation WhatsApp :</strong> Votre menu part directement au Chef de Cuisine et s'ouvre sur WhatsApp (06 07 06 62 31).</div></div>
+    <button class="btn btn-primary" style="width:100%; justify-content:center; margin-top:8px;" onclick="closeModal('guide-modal')">C'est compris !</button>
+  </div>
+</div>
+
+<!-- SETTINGS MODAL -->
+<div class="modal-backdrop hidden" id="settings-modal">
+  <div class="modal">
+    <h3>⚙️ Paramètres / الإعدادات</h3>
+    <p>Choisissez votre langue d'affichage :</p>
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:16px;">
+      <button class="btn" style="justify-content:center;" onclick="setLang('fr')">🇫🇷 Français</button>
+      <button class="btn" style="justify-content:center;" onclick="setLang('ar')">🇲🇦 العربية</button>
+      <button class="btn" style="justify-content:center;" onclick="setLang('en')">🇬🇧 English</button>
+    </div>
+    <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="closeModal('settings-modal')">Fermer</button>
+  </div>
+</div>
+
+<!-- ADMIN PIN MODAL -->
+<div class="modal-backdrop hidden" id="pin-modal">
+  <div class="modal">
+    <h3>🔒 Accès Admin & Chef de Cuisine</h3>
+    <p>Entrez le code PIN (par défaut : <strong>1234</strong>) pour accéder aux fiches de production.</p>
+    <div class="form-group">
+      <input type="password" id="pin-input" class="form-control" placeholder="Code PIN (1234)" />
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button class="btn btn-primary" style="flex:1; justify-content:center;" onclick="verifyPin()">Entrer</button>
+      <button class="btn" style="flex:1; justify-content:center;" onclick="enterAdminDemo()">⚡ Accès Rapide (Démo)</button>
+    </div>
+    <button class="btn" style="width:100%; justify-content:center; margin-top:8px;" onclick="closeModal('pin-modal')">Annuler</button>
+  </div>
+</div>
+
+<!-- WHATSAPP CONFIRMATION MODAL -->
+<div class="modal-backdrop hidden" id="wa-modal">
+  <div class="modal">
+    <h3>✅ Commande enregistrée !</h3>
+    <p>Votre menu a été transmis au Chef de Cuisine. Cliquez ci-dessous pour finaliser sur WhatsApp :</p>
+    <a id="wa-direct-link" href="https://api.whatsapp.com/send?phone=212607066231" target="_blank" class="btn btn-primary" style="width:100%; justify-content:center; padding:12px; margin-bottom:8px; background:#25D366; border-color:#25D366;">
+      💬 Ouvrir WhatsApp (06 07 06 62 31)
+    </a>
+    <button class="btn" style="width:100%; justify-content:center; margin-bottom:8px;" onclick="copyWaMessage()">📋 Copier le message de commande</button>
+    <button class="btn" style="width:100%; justify-content:center;" onclick="closeModal('wa-modal')">Fermer</button>
+  </div>
+</div>
+
+<a class="wa-float" href="https://api.whatsapp.com/send?phone=212607066231" target="_blank">
+  💬 WhatsApp Direct
+</a>
+
+<script>
+  const MEALS = [
+    { id: 'm1', tier: 'essentiel', price: 67.5, emoji: '🍗', name: 'Poulet Citron & Riz Basmati', desc: 'Blanc de poulet mariné au citron confit, riz basmati et courgettes grillées.', kcal: 540, p: '42g', c: '55g', f: '14g' },
+    { id: 'm2', tier: 'essentiel', price: 67.5, emoji: '🥩', name: 'Kefta Maison & Patate Douce', desc: 'Boulettes de bœuf maigre aux herbes, purée de patate douce et haricots verts.', kcal: 580, p: '40g', c: '52g', f: '18g' },
+    { id: 'm3', tier: 'essentiel', price: 67.5, emoji: '🐟', name: 'Filet de Colin & Légumes Vapeur', desc: 'Colin frais au four, chermoula légère, brocolis et pommes de terre.', kcal: 490, p: '38g', c: '48g', f: '12g' },
+    { id: 'm4', tier: 'essentiel', price: 67.5, emoji: '🥗', name: 'Bowl Poulet Grillé & Quinoa', desc: 'Quinoa bio, émincé de poulet, avocat, pois chiches rôtis et sauce yaourt.', kcal: 520, p: '39g', c: '50g', f: '16g' },
+    { id: 'm5', tier: 'fit', price: 90, emoji: '🍣', name: 'Pavé de Saumon & Quinoa Royal', desc: 'Saumon grillé riche en Oméga-3, quinoa tri-couleur et asperges vertes.', kcal: 650, p: '48g', c: '46g', f: '26g' },
+    { id: 'm6', tier: 'fit', price: 90, emoji: '🥩', name: 'Émincé de Bœuf Teriyaki & Riz', desc: 'Filet de bœuf tendre façon teriyaki maison, riz complet et brocolis.', kcal: 680, p: '54g', c: '60g', f: '20g' },
+    { id: 'm7', tier: 'fit', price: 90, emoji: '🍗', name: 'Double Poulet Pesto & Pâtes Complètes', desc: '220g de filet de poulet grillé, penne complètes au pesto basilic frais.', kcal: 710, p: '58g', c: '64g', f: '21g' },
+    { id: 'm8', tier: 'fit', price: 90, emoji: '🍤', name: 'Crevettes Royales Sautées & Riz Thaï', desc: 'Crevettes décortiquées à l’ail doux, riz jasmin et wok de légumes croquants.', kcal: 610, p: '49g', c: '58g', f: '15g' }
+  ];
+
+  const DAYS = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi'];
+  let activeDay = 'Lundi';
+  let activeFilter = 'all';
+  let selections = {
+    Lundi: 'm1',
+    Mardi: 'm5',
+    Mercredi: 'm2',
+    Jeudi: 'm6',
+    Vendredi: 'm4'
+  };
+  let lastWaText = '';
+
+  let orders = JSON.parse(localStorage.getItem('mpc_orders') || 'null') || [
+    {
+      id: 'CMD-101',
+      name: 'Salma Bennani',
+      phone: '0661223344',
+      zone: 'Sidi Maarouf / Casanearshore',
+      allergy: 'Standard',
+      total: 382.5,
+      meals: { Lundi: 'm1', Mardi: 'm5', Mercredi: 'm2', Jeudi: 'm5', Vendredi: 'm4' }
+    },
+    {
+      id: 'CMD-102',
+      name: 'Mehdi Tazi',
+      phone: '0662998877',
+      zone: 'CFC / Anfa',
+      allergy: 'Sans Lactose',
+      total: 405,
+      meals: { Lundi: 'm6', Mardi: 'm7', Mercredi: 'm5', Jeudi: 'm6', Vendredi: 'm8' }
+    }
+  ];
+
+  const I18N = {
+    fr: {
+      subtitle: 'Repas Frais Sur-Mesure • Avant 12h30',
+      nav_client: 'Espace Client',
+      nav_admin: 'Admin & Cuisine',
+      nav_guide: 'Guide',
+      hero_badge: '🌿 100% Frais • Cuisiné le matin même à Casablanca',
+      hero_title: 'Choisissez vos repas de la semaine, livrés au bureau avant 12h30',
+      hero_desc: 'Composez librement votre menu du Lundi au Vendredi selon vos objectifs et vos envies.',
+      step1_title: '1. Sélectionnez un jour puis votre plat',
+      filter_all: 'Tous les plats (8)',
+      recap_title: '2. Votre Semaine Sur-Mesure',
+      lbl_name: 'Nom & Prénom *',
+      lbl_phone: 'Téléphone WhatsApp *',
+      lbl_zone: 'Quartier de livraison (Casablanca)',
+      lbl_allergy: 'Allergies ou préférences',
+      total_lbl: 'Total Semaine (5 jours)',
+      btn_order: 'Envoyer au Chef & Ouvrir WhatsApp'
+    },
+    ar: {
+      subtitle: 'وجبات صحية طازجة • التوصيل قبل 12:30',
+      nav_client: 'فضاء الزبون',
+      nav_admin: 'الإدارة والمطبخ',
+      nav_guide: 'دليل الاستخدام',
+      hero_badge: '🌿 100% طازج • يُطهى في نفس الصباح بالدار البيضاء',
+      hero_title: 'اختر وجباتك للأسبوع بكل حرية، التوصيل لمكتبك قبل 12:30',
+      hero_desc: 'صمّم برنامجك الغذائي من الإثنين إلى الجمعة حسب ذوقك وأهدافك الرياضية.',
+      step1_title: '1. اختر اليوم ثم الوجبة المفضلة',
+      filter_all: 'جميع الوجبات (8)',
+      recap_title: '2. برنامجك الأسبوعي',
+      lbl_name: 'الاسم الكامل *',
+      lbl_phone: 'رقم الواتساب *',
+      lbl_zone: 'حي التوصيل (الدار البيضاء)',
+      lbl_allergy: 'الحساسية أو تفضيلات خاصة',
+      total_lbl: 'مجموع الأسبوع (5 أيام)',
+      btn_order: 'إرسال للمطبخ وفتح واتساب'
+    },
+    en: {
+      subtitle: 'Fresh Custom Meal-Prep • Before 12:30 PM',
+      nav_client: 'Client Area',
+      nav_admin: 'Admin & Kitchen',
+      nav_guide: 'Guide',
+      hero_badge: '🌿 100% Fresh • Cooked same morning in Casablanca',
+      hero_title: 'Pick your weekly meals freely, delivered to your office before 12:30 PM',
+      hero_desc: 'Customize your Monday-to-Friday menu based on your taste and fitness goals.',
+      step1_title: '1. Select a day and choose your meal',
+      filter_all: 'All meals (8)',
+      recap_title: '2. Your Custom Week',
+      lbl_name: 'Full Name *',
+      lbl_phone: 'WhatsApp Phone *',
+      lbl_zone: 'Delivery District (Casablanca)',
+      lbl_allergy: 'Allergies or preferences',
+      total_lbl: 'Weekly Total (5 days)',
+      btn_order: 'Send to Chef & Open WhatsApp'
+    }
+  };
+
+  function setLang(lang) {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.getElementById('lang-label').textContent = lang.toUpperCase();
+    const dict = I18N[lang] || I18N.fr;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.getAttribute('data-i18n');
+      if (dict[k]) el.textContent = dict[k];
+    });
+    closeModal('settings-modal');
+  }
+
+  function renderDays() {
+    const wrap = document.getElementById('day-tabs');
+    wrap.innerHTML = DAYS.map(day => {
+      const meal = MEALS.find(m => m.id === selections[day]);
+      return `
+        <button class="day-tab ${day === activeDay ? 'active' : ''}" onclick="selectDay('${day}')">
+          ${day}
+          <span class="dot">${meal ? meal.emoji : '—'}</span>
+        </button>
+      `;
+    }).join('');
+    document.getElementById('active-day-label').textContent = activeDay;
+  }
+
+  function selectDay(day) {
+    activeDay = day;
+    renderDays();
+    renderMeals();
+  }
+
+  function setFilter(tier, btn) {
+    activeFilter = tier;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderMeals();
+  }
+
+  function renderMeals() {
+    const grid = document.getElementById('meals-grid');
+    const list = activeFilter === 'all' ? MEALS : MEALS.filter(m => m.tier === activeFilter);
+    const currentId = selections[activeDay];
+
+    grid.innerHTML = list.map(m => {
+      const isSelected = m.id === currentId;
+      return `
+        <div class="meal-card ${isSelected ? 'selected' : ''}">
+          <div>
+            <div class="meal-top">
+              <span class="meal-emoji">${m.emoji}</span>
+              <span class="tier-tag ${m.tier === 'fit' ? 'fit' : ''}">${m.tier === 'fit' ? 'Active / Fit • 90 DH' : 'Bureau • 67.50 DH'}</span>
+            </div>
+            <div class="meal-name">${m.name}</div>
+            <div class="meal-desc">${m.desc}</div>
+          </div>
+          <div>
+            <div class="macros" style="margin-bottom:8px;">
+              <span>🔥 ${m.kcal} kcal</span>
+              <span>🥩 ${m.p}</span>
+              <span>🍚 ${m.c}</span>
+              <span>🥑 ${m.f}</span>
+            </div>
+            <button class="btn ${isSelected ? 'btn-primary' : ''}" style="width:100%; justify-content:center;" onclick="pickMeal('${m.id}')">
+              ${isSelected ? '✅ Choisi pour ' + activeDay : '+ Choisir pour ' + activeDay}
+            </button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function pickMeal(mealId) {
+    selections[activeDay] = mealId;
+    renderDays();
+    renderMeals();
+    renderSummary();
+  }
+
+  function renderSummary() {
+    const list = document.getElementById('summary-list');
+    let total = 0;
+    const allergy = document.getElementById('cust-allergy').value;
+    const extra = allergy.includes('+15') ? 15 : 0;
+
+    list.innerHTML = DAYS.map(day => {
+      const m = MEALS.find(x => x.id === selections[day]);
+      const dayPrice = m ? (m.price + extra) : 0;
+      total += dayPrice;
+      return `
+        <div class="summary-row" onclick="selectDay('${day}')" style="cursor:pointer;">
+          <span><strong>${day}:</strong> ${m ? m.emoji + ' ' + m.name : 'Non choisi'}</span>
+          <span style="font-weight:700; color:var(--primary);">${dayPrice} DH</span>
+        </div>
+      `;
+    }).join('');
+
+    document.getElementById('total-price').textContent = total.toFixed(2).replace('.00', '') + ' DH';
+  }
+
+  document.getElementById('cust-allergy').addEventListener('change', renderSummary);
+
+  function submitOrder() {
+    const name = document.getElementById('cust-name').value.trim();
+    const phone = document.getElementById('cust-phone').value.trim();
+    const zone = document.getElementById('cust-zone').value;
+    const allergy = document.getElementById('cust-allergy').value;
+
+    if (!name || !phone) {
+      alert('Veuillez entrer votre nom et votre numéro de téléphone.');
+      return;
+    }
+
+    const extra = allergy.includes('+15') ? 15 : 0;
+    let total = 0;
+    const lines = DAYS.map(d => {
+      const m = MEALS.find(x => x.id === selections[d]);
+      total += (m.price + extra);
+      return `• ${d}: ${m.name} (${m.price + extra} DH)`;
+    });
+
+    const newOrder = {
+      id: 'CMD-' + (100 + orders.length + 1),
+      name,
+      phone,
+      zone,
+      allergy,
+      total,
+      meals: { ...selections }
+    };
+
+    orders.unshift(newOrder);
+    localStorage.setItem('mpc_orders', JSON.stringify(orders));
+    updateAdminBadge();
+
+    lastWaText = `Bonjour Meal-Prep Casablanca ! 🥗\nNouvelle commande (${newOrder.id}) :\n👤 Client : ${name}\n📞 Tél : ${phone}\n📍 Quartier : ${zone}\n⚠️ Préférence : ${allergy}\n\n📅 Menu choisi :\n${lines.join('\n')}\n\n💰 Total : ${total} DH (Livraison avant 12h30)`;
+
+    const waUrl = `https://api.whatsapp.com/send?phone=212607066231&text=${encodeURIComponent(lastWaText)}`;
+    document.getElementById('wa-direct-link').href = waUrl;
+    openModal('wa-modal');
+    window.open(waUrl, '_blank');
+  }
+
+  function copyWaMessage() {
+    if (navigator.clipboard && lastWaText) {
+      navigator.clipboard.writeText(lastWaText);
+      alert('Message copié ! Collez-le sur WhatsApp au 06 07 06 62 31.');
+    }
+  }
+
+  function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+  function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+  function openAdminGate() {
+    document.getElementById('pin-input').value = '';
+    openModal('pin-modal');
+  }
+
+  function verifyPin() {
+    if (document.getElementById('pin-input').value === '1234') {
+      closeModal('pin-modal');
+      showView('admin');
+    } else {
+      alert('Code PIN incorrect (utilisez 1234).');
+    }
+  }
+
+  function enterAdminDemo() {
+    closeModal('pin-modal');
+    showView('admin');
+  }
+
+  function showView(view) {
+    if (view === 'admin') {
+      document.getElementById('view-client').classList.add('hidden');
+      document.getElementById('view-admin').classList.remove('hidden');
+      renderAdmin();
+    } else {
+      document.getElementById('view-admin').classList.add('hidden');
+      document.getElementById('view-client').classList.remove('hidden');
+    }
+  }
+
+  function updateAdminBadge() {
+    document.getElementById('orders-badge').textContent = orders.length;
+  }
+
+  function renderAdmin() {
+    document.getElementById('stat-orders').textContent = orders.length;
+    document.getElementById('stat-boxes').textContent = orders.length * 5;
+    const rev = orders.reduce((acc, o) => acc + Number(o.total || 0), 0);
+    document.getElementById('stat-rev').textContent = rev.toFixed(2).replace('.00', '') + ' DH';
+
+    // Aggregate counts per meal across all orders
+    const counts = {};
+    orders.forEach(o => {
+      DAYS.forEach(d => {
+        const mId = o.meals[d];
+        counts[mId] = (counts[mId] || 0) + 1;
+      });
+    });
+
+    const kitchenEl = document.getElementById('kitchen-sheet');
+    kitchenEl.innerHTML = Object.keys(counts).map(mId => {
+      const m = MEALS.find(x => x.id === mId);
+      return `
+        <div class="summary-row">
+          <span>${m ? m.emoji + ' ' + m.name : mId}</span>
+          <span class="badge" style="font-size:0.85rem;">x${counts[mId]} boîtes</span>
+        </div>
+      `;
+    }).join('');
+
+    const ordersEl = document.getElementById('admin-orders-list');
+    ordersEl.innerHTML = orders.map(o => {
+      const cleanPhone = o.phone.replace(/\s+/g, '').replace(/^0/, '212');
+      const dayBreakdown = DAYS.map(d => {
+        const m = MEALS.find(x => x.id === o.meals[d]);
+        return `<div><strong>${d}:</strong> ${m ? m.name : '-'}</div>`;
+      }).join('');
+      return `
+        <div class="order-ticket">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong>${o.id} — ${o.name}</strong>
+            <a class="btn btn-wa" style="padding:4px 10px; font-size:0.75rem;" href="https://api.whatsapp.com/send?phone=${cleanPhone}" target="_blank">💬 WhatsApp</a>
+          </div>
+          <div style="font-size:0.78rem; color:var(--muted); margin-bottom:8px;">📍 ${o.zone} • ⚠️ ${o.allergy} • 💰 <strong>${o.total} DH</strong></div>
+          <div style="font-size:0.78rem; background:#F8FAFC; padding:8px; border-radius:8px;">${dayBreakdown}</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // Initial render
+  renderDays();
+  renderMeals();
+  renderSummary();
+  updateAdminBadge();
+</script>
+</body>
+</html>
